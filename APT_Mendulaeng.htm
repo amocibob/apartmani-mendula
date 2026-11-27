@@ -2202,24 +2202,18 @@
   <script>window.addEventListener("load",()=>{document.querySelectorAll(".gallery > img, .homepic > img, .locpic > img").forEach(img=>{img.addEventListener("click",()=>img.classList.toggle("full"));});});</script> 
 
 <script src="https://unpkg.com/swiper@14/swiper-bundle.js" defer></script>
-
 <script>
-let swiper;
-let swiperObserver;
 
-function initSwiper() {
-  const el = document.querySelector(".mySwiper");
+const swipers = new Map();
 
-  if (!el || typeof Swiper === "undefined") return;
+const mq = window.matchMedia("(max-width: 1024px)");
 
-  if (swiper) {
-    swiper.destroy(true, true);
-    swiper = null;
-  }
+function initSwiper(el) {
+  if (swipers.has(el)) return;
 
-  const isTabletOrMobile = window.matchMedia("(max-width: 1024px)").matches;
+  const isTabletOrMobile = mq.matches;
 
-  swiper = new Swiper(el, {
+  const swiper = new Swiper(el, {
     effect: "coverflow",
     slidesPerView: "auto",
     loop: true,
@@ -2249,37 +2243,47 @@ function initSwiper() {
       modifier: 1
     }
   });
+
+  swipers.set(el, swiper);
 }
 
-function initSwiperWhenVisible() {
-  const el = document.querySelector(".mySwiper");
-
-  if (!el) return;
-
-  if (swiperObserver) {
-    swiperObserver.disconnect();
-  }
-
-  swiperObserver = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      initSwiper();
-      swiperObserver.disconnect();
+function initAllSwipers() {
+  document.querySelectorAll(".mySwiper").forEach(el => {
+    if (!swipers.has(el)) {
+      initSwiper(el);
     }
+  });
+}
+
+function observeSwipers() {
+  const elements = document.querySelectorAll(".mySwiper");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        initSwiper(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
   }, {
     rootMargin: "300px"
   });
 
-  swiperObserver.observe(el);
+  elements.forEach(el => {
+    observer.observe(el);
+  });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  initSwiperWhenVisible();
-});
+document.addEventListener("DOMContentLoaded", observeSwipers);
 
-window.addEventListener("resize", () => {
-  if (swiper) {
-    swiper.update();
-  }
+mq.addEventListener("change", () => {
+  swipers.forEach((swiper, el) => {
+    swiper.destroy(true, true);
+  });
+
+  swipers.clear();
+
+  initAllSwipers();
 });
 
 </script>
