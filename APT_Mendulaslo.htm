@@ -2198,9 +2198,108 @@
     <div><a href="mailto:a.mocibob@outlook.com"><img src="gifovi/contacts01.webp" alt="E-mail" title="a.mocibob@outlook.com" loading="lazy" decoding="async"></a><span>a.mocibob@outlook.com</span></div>
     <div><a href="#top"><img src="gifovi/backtotop.webp" alt="to top" title="Nazaj na vrh" loading="lazy" decoding="async"></a><span>Nazaj na vrh</span></div>     
   </div>  
- <script>window.addEventListener("load", ()=>{document.querySelectorAll(".gallery img, .homepic img, .locpic img").forEach(img=>{img.addEventListener("click", ()=>img.classList.toggle("full"));});});</script> 
-  <script src="https://unpkg.com/swiper@14/swiper-bundle.js" defer></script>
-  <script>const swipers=new Map,mq=window.matchMedia("(max-width: 768px)");function initSwiper(e){const r=swipers.get(e);r&&"function"==typeof r.destroy&&(r.destroy(!0,!0),swipers.delete(e));const t=e.closest(".swiper-section")||e.parentElement,s=t.querySelector(".backward"),i=t.querySelector(".forward"),o=new Swiper(e,{effect:"coverflow",slidesPerView:"auto",loop:!0,centeredSlides:mq.matches,grabCursor:mq.matches,allowTouchMove:mq.matches,simulateTouch:mq.matches,watchSlidesProgress:!0,navigation:{nextEl:s,prevEl:i},keyboard:{enabled:!mq.matches},coverflowEffect:{rotate:0,stretch:0,depth:0,modifier:1}});swipers.set(e,o)}function initAllSwipers(){document.querySelectorAll(".mySwiper").forEach(e=>{swipers.has(e)||initSwiper(e)})}const swiperObserver=new IntersectionObserver(e=>{e.forEach(e=>{e.isIntersecting&&(initSwiper(e.target),swiperObserver.unobserve(e.target))})},{rootMargin:"300px"});document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".mySwiper").forEach(e=>{swiperObserver.observe(e)})}),mq.addEventListener("change",()=>{swipers.forEach((e,r)=>{initSwiper(r)})});</script>
-  <script>const bgObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if (entry.isIntersecting){const el=entry.target;el.style.backgroundImage=`url(${el.dataset.bg})`;bgObserver.unobserve(el)}})},{rootMargin:"300px"});document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".lazy-bg").forEach(el=>{bgObserver.observe(el)})});</script>
+<script src="https://unpkg.com/swiper@14/swiper-bundle.js" defer></script>
+
+<script>
+let swiper;
+let swiperObserver;
+
+function initSwiper() {
+  const el = document.querySelector(".mySwiper");
+
+  if (!el || typeof Swiper === "undefined") return;
+
+  if (swiper) {
+    swiper.destroy(true, true);
+    swiper = null;
+  }
+
+  const isTabletOrMobile = window.matchMedia("(max-width: 1024px)").matches;
+
+  swiper = new Swiper(el, {
+    effect: "coverflow",
+    slidesPerView: "auto",
+    loop: true,
+
+    centeredSlides: isTabletOrMobile,
+    grabCursor: true,
+    allowTouchMove: true,
+    simulateTouch: true,
+
+    preloadImages: false,
+    lazy: true,
+    watchSlidesProgress: true,
+
+    navigation: {
+      nextEl: el.querySelector(".backward"),
+      prevEl: el.querySelector(".forward")
+    },
+
+    keyboard: {
+      enabled: !isTabletOrMobile
+    },
+
+    coverflowEffect: {
+      rotate: 0,
+      stretch: 0,
+      depth: 0,
+      modifier: 1
+    }
+  });
+}
+
+function initSwiperWhenVisible() {
+  const el = document.querySelector(".mySwiper");
+
+  if (!el) return;
+
+  if (swiperObserver) {
+    swiperObserver.disconnect();
+  }
+
+  swiperObserver = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      initSwiper();
+      swiperObserver.disconnect();
+    }
+  }, {
+    rootMargin: "300px"
+  });
+
+  swiperObserver.observe(el);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initSwiperWhenVisible();
+});
+
+window.addEventListener("resize", () => {
+  if (swiper) {
+    swiper.update();
+  }
+});
+
+</script>
+
+<script>
+const bgObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      el.style.backgroundImage = `url(${el.dataset.bg})`;
+      bgObserver.unobserve(el);
+    }
+  });
+}, {
+  rootMargin: "300px"
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".lazy-bg").forEach(el => {
+    bgObserver.observe(el);
+  });
+});
+</script>
+
 </body>
 </html>
