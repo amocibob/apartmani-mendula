@@ -2124,23 +2124,13 @@
   </div>
 <script>window.addEventListener("load",()=>{document.querySelectorAll(".gallery > img, .homepic > img, .locpic > img").forEach(img=>{img.addEventListener("click",()=>img.classList.toggle("full"));});});</script>      
 <script src="https://unpkg.com/swiper@14/swiper-bundle.js" defer></script>
+<script src="https://unpkg.com/swiper@14/swiper-bundle.js" defer></script>
+
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+
     const mq = window.matchMedia("(max-width:768px)");
-
-    const hoverDevice = window.matchMedia(
-    "(hover: hover) and (pointer: fine)"
-   );
     const swiperInstances = [];
-
-    let active = null;
-    let isAnimating = false;
-
-    const OPEN_TIME = 1000;
-    const CLOSE_TIME = 850;
-    const SLIDE_SPEED = 1100;
-
-    const easing = "cubic-bezier(0.22, 1, 0.36, 1)";
 
     document.querySelectorAll(".mySwiper").forEach(container => {
 
@@ -2164,7 +2154,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             watchSlidesProgress: true,
 
-            speed: SLIDE_SPEED,
+            speed: 1100,
 
             keyboard: {
                 enabled: !mq.matches
@@ -2183,345 +2173,34 @@ document.addEventListener("DOMContentLoaded", () => {
             container,
             swiper
         });
-    });
 
-    function getSwiper(container) {
-
-        return swiperInstances.find(
-            item => item.container === container
-        );
-
-    }
-
-    async function openSwiper(container) {
-
-        if (active || isAnimating) {
-            return;
-        }
-
-        isAnimating = true;
-
-        const first = container.getBoundingClientRect();
-
-        const computed = getComputedStyle(container);
-
-        const placeholder = document.createElement("div");
-
-        placeholder.className = "swiper-placeholder";
-
-        placeholder.style.cssText = `
-            display: ${computed.display};
-            width: ${first.width}px;
-            height: ${first.height}px;
-            margin-top: ${computed.marginTop};
-            margin-right: ${computed.marginRight};
-            margin-bottom: ${computed.marginBottom};
-            margin-left: ${computed.marginLeft};
-            flex-shrink: ${computed.flexShrink};
-            align-self: ${computed.alignSelf};
-            box-sizing: border-box;
-        `;
-
-        container.parentNode.insertBefore(
-            placeholder,
-            container
-        );
-
-        const overlay = document.createElement("div");
-
-        overlay.className = "swiper-overlay";
-
-        const backdrop = document.createElement("div");
-
-        backdrop.className = "swiper-overlay-backdrop";
-
-        overlay.appendChild(backdrop);
-
-        document.body.appendChild(overlay);
-
-        overlay.appendChild(container);
-
-        container.classList.add("swiper-expanded");
-
-        active = {
-            container,
-            placeholder,
-            overlay,
-            backdrop,
-            pointerEnteredExpanded: false
-        };
-
-        const last = container.getBoundingClientRect();
-        const scaleX = first.width / last.width;
-        const scaleY = first.height / last.height;
-
-        const translateX =
-            first.left + first.width / 2 -
-            (last.left + last.width / 2);
-
-        const translateY =
-            first.top + first.height / 2 -
-            (last.top + last.height / 2);
-
-        const item = getSwiper(container);
-
-        if (item) {
-            item.swiper.update();
-        }
-
-        const slideAnimation = container.animate([
-
-            {
-                transform: `
-                    translate(
-                        calc(-50% + ${translateX}px),
-                        calc(-50% + ${translateY}px)
-                    )
-                    scale(${scaleX}, ${scaleY})
-                `
-            },
-
-            {
-                transform: "translate(-50%, -50%) scale(1, 1)"
-            }
-
-        ], {
-
-            duration: OPEN_TIME,
-            easing,
-            fill: "none"
+        // Isključuje automatske promjene pri prelasku mišem
+        container.addEventListener("mouseenter", event => {
+            event.stopPropagation();
         });
 
-        const backgroundAnimation = backdrop.animate([
+        // Pomicanje slajdova klikom
+        container.addEventListener("click", event => {
 
-            { opacity: 0 },
+            const rect = container.getBoundingClientRect();
 
-            { opacity: 1 }
+            const mouseX = event.clientX - rect.left;
 
-        ], {
+            if (mouseX > rect.width / 2) {
 
-            duration: OPEN_TIME,
-            easing: "ease",
-            fill: "forwards"
+                swiper.slidePrev();
 
-        });
+            } else {
 
-        await Promise.all([
-            slideAnimation.finished,
-            backgroundAnimation.finished
-        ]);
-
-
-        isAnimating = false;
-
-        if (item) {
-            item.swiper.update();
-        }
-
-    }
-
-    async function closeSwiper() {
-
-        if (!active || isAnimating) {
-            return;
-        }
-
-        isAnimating = true;
-
-        const state = active;
-
-        const container = state.container;
-        const placeholder = state.placeholder;
-        const overlay = state.overlay;
-        const backdrop = state.backdrop;
-
-        const first = container.getBoundingClientRect();
-
-        const last = placeholder.getBoundingClientRect();
-
-
-        const scaleX = last.width / first.width;
-        const scaleY = last.height / first.height;
-
-        const translateX =
-            last.left + last.width / 2 -
-            (first.left + first.width / 2);
-
-        const translateY =
-            last.top + last.height / 2 -
-            (first.top + first.height / 2);
-
-        const slideAnimation = container.animate([
-
-            {
-                transform: "translate(-50%, -50%) scale(1, 1)"
-            },
-
-            {
-                transform: `
-                    translate(
-                        calc(-50% + ${translateX}px),
-                        calc(-50% + ${translateY}px)
-                    )
-                    scale(${scaleX}, ${scaleY})
-                `
-            }
-
-        ], {
-
-            duration: CLOSE_TIME,
-            easing,
-            fill: "none"
-
-        });
-
-        const backgroundAnimation = backdrop.animate([
-
-            { opacity: 1 },
-
-            { opacity: 0 }
-
-        ], {
-
-            duration: CLOSE_TIME,
-            easing: "ease",
-            fill: "forwards"
-
-        });
-
-        await Promise.all([
-            slideAnimation.finished,
-            backgroundAnimation.finished
-        ]);
-
-        container.classList.remove("swiper-expanded");
-
-        placeholder.parentNode.insertBefore(
-            container,
-            placeholder
-        );
-
-        placeholder.remove();
-
-        overlay.remove();
-
-        active = null;
-
-        const item = getSwiper(container);
-
-        if (item) {
-            item.swiper.update();
-        }
-
-        isAnimating = false;
-    }
-
-    swiperInstances.forEach(item => {
-
-        const container = item.container;
-        const swiper = item.swiper;
-
-        container.addEventListener("mouseenter", () => {
-
-           if (
-        hoverDevice.matches &&
-        window.innerWidth > 1024  &&
-        !active &&
-        !isAnimating
-    ) {
-
-        openSwiper(container);
-
-    }
-       }); 
-
-
-container.addEventListener("click", event => {
-
-    if (isAnimating) {
-        return;
-    }
-
-    if (active && active.container !== container) {
-        return;
-    }
-
-    const rect = container.getBoundingClientRect();
-
-    const mouseX = event.clientX - rect.left;
-
-    if (mouseX > rect.width / 2) {
-
-        swiper.slidePrev();
-
-    } else {
-
-        swiper.slideNext();
-
-    }
-
-});
-    });
-
-    document.addEventListener("pointermove", event => {
-
-        if (
-            !active ||
-            isAnimating ||
-            !hoverDevice.matches
-        ) {
-            return;
-        }
-
-        const rect = active.container.getBoundingClientRect();
-
-        const inside =
-            event.clientX >= rect.left &&
-            event.clientX <= rect.right &&
-            event.clientY >= rect.top &&
-            event.clientY <= rect.bottom;
-
-        if (!active.pointerEnteredExpanded) {
-
-            if (inside) {
-
-                active.pointerEnteredExpanded = true;
+                swiper.slideNext();
 
             }
 
-            return;
-
-        }
-
-        if (!inside) {
-
-            closeSwiper();
-
-        }
+        });
 
     });
 
-
-    document.addEventListener("keydown", event => {
-
-        if (event.key === "Escape") {
-
-            closeSwiper();
-
-        }
-
-    });
-
-    document.addEventListener("wheel", event => {
-
-        if (active) {
-
-            event.preventDefault();
-
-        }
-
-    }, { passive: false });
-
+    // Ažuriranje Swipera pri promjeni veličine prozora
     window.addEventListener("resize", () => {
 
         swiperInstances.forEach(item => {
@@ -2530,9 +2209,9 @@ container.addEventListener("click", event => {
 
         });
 
-   });
-});
+    });
 
+});
 </script>
   <script>const bgObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.style.backgroundImage=`url(${el.dataset.bg})`;bgObserver.unobserve(el);}});},{rootMargin:"300px"});document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".lazy-bg").forEach(el=>{bgObserver.observe(el);});});</script>
 </body>
