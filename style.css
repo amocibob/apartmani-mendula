@@ -55,8 +55,7 @@ h5{padding:20px 0 0 0;font-size:14px;}
 .prev a,.next a{font-size: 25px;color: #ffffff;}
 .next{right:0;border-radius:6px 0 0 6px;}
 .prev:hover,.next:hover{background-color:#0000004D;}
-.days{height:50vh;background-color:#eee;padding:5px 0 0 1vw;text-align:left;}.days li
-{display:inline-block;width:13.2%;margin-bottom:4px;font-weight:bold;font-size:16px;height:4.2vh;color:#000000;border:1px solid;text-align:center;}
+.days{height:50vh;background-color:#eee;padding:5px 0 0 1vw;text-align:left;}.days li{display:inline-block;width:13.2%;margin-bottom:4px;font-weight:bold;font-size:16px;height:4.2vh;color:#000000;border:1px solid;text-align:center;}
 li.act{background-color:#FF5F1F;}li.odl{background:linear-gradient(to right,#FF5F1F 35%,#eddcb9 50%);}li.dol{background:linear-gradient(to right,#eddcb9 50%,#FF5F1F 66%);}li.empty{background-color:#eee;color:#eee;}li.day{margin-bottom:10px;background-color:#d3ad62;}li.free{background-color:#eddcb9;}
 li.free,li.act,li.dol,li.odl,li.day,li.empty{position:relative;display:inline-flex;justify-content:center;align-items:center;}
 li p{position:absolute;right:10%;top:70%;transform:translateY(-50%);font-size:60%;margin:0;padding:0;}
@@ -112,12 +111,11 @@ h5{padding-top:12px;}
 .month,.monthsunset{height:50px;}
 .days{width:100%;}.days li{height:13px;width:12.8%;}}
 .days li{font-size:11px;height:3vh;}
-li p{right:2%;} 
 @media(max-width:450px){
 .days li{font-size:11px;height:3vh;}  
 .gallery{display:none;}
 .icons2 span,.icons span{font-size:8px;}
 .days li{width:12.3%;}
 h5{font-size:8px;}}
- 
+li p{right:2%;top:60%;} 
 
