@@ -60,7 +60,7 @@ h5 {padding:0;margin:0;font-size:1.3vw;line-height:1.35;}
 .prev:hover,.next:hover{background-color:#0000004D;}
 li.act{background-color:#FF5F1F;}li.odl{background:linear-gradient(to right,#FF5F1F 35%,#eddcb9 50%);}li.dol{background:linear-gradient(to right,#eddcb9 50%,#FF5F1F 66%);}li.empty{background-color:#eee;color:#eee;}li.day{margin-bottom:10px;background-color:#d3ad62;}li.free{background-color:#eddcb9;}
 li.free,li.act,li.dol,li.odl,li.day,li.empty{position:relative;display:inline-flex;justify-content:center;align-items:center;}
-li p{position:absolute;right:10%;top:70%;transform:translateY(-50%);font-size:60%;margin:0;padding:0;}
+li p{position:absolute;right:10%;top:80%;transform:translateY(-50%);font-size:60%;margin:0;padding:0;}
 .red p{color:#FF5F1F;font-size:14px;text-align:left;}
 .numbertext{color:#ffffff;font-size:3vw;top:25%;left:5%;position:absolute;font-weight:bold;-webkit-text-stroke:0.02em rgb(0 , 0,0)}
 .gallery{display:grid;gap:21px;padding:37px 0 19px 0;}.gallery img{object-fit:cover;transition:transform 0.9s ease;}.gallery img:hover:not(.full){transform:scale(1.2);cursor:pointer;}.gallery > img.full,.locpic > img.full{position:fixed;top:0;left:0;width:100vw;height:100vh;max-width:none;max-height:none;object-fit:contain;background:rgba(0, 0, 0, 0.95);z-index:999999;cursor:zoom-out;padding:10px;box-sizing:border-box;}
