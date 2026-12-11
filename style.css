@@ -101,7 +101,9 @@ iframe{margin:0 0 0 0;width:100vw;}
 .icons,.icons2{column-gap:3px;font-size:1rem;}
 .icons2 img,.icons3 img,.flags img{width:4.5vw;}
 .icons img{height:30px;}
-
+.calendar, .calendarsunset{height:46vh;}
+.month,.monthsunset{height:10vh;}
+.days{height:35vh;}   
 li p{right:2%;font-size:50%;}   
 .swiper-container:hover{transition:none;transform:none;}} 
 h5{padding-top:8px;}}
