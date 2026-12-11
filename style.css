@@ -68,8 +68,6 @@ li p{position:absolute;right:10%;top:80%;transform:translateY(-50%);font-size:60
 @keyframes slide{10%,20%{opacity:1;}30%{opacity:0;}40%{transform:scale(1.3, 1.3);}}
 @media (min-width:769px){
 .swiper-container,.swiper-container .swiper-wrapper,.swiper-container swiper-slide {cursor: pointer !important;}}
-
-
 @media (min-width: 831px){
 .star{display:none;}}
 @media(max-width:1024px){
@@ -103,9 +101,7 @@ iframe{margin:0 0 0 0;width:100vw;}
 .icons,.icons2{column-gap:3px;font-size:1rem;}
 .icons2 img,.icons3 img,.flags img{width:4.5vw;}
 .icons img{height:30px;}
-.calendar, .calendarsunset{height:46vh;}
-.month,.monthsunset{height:10vh;}
-.days{height:35vh;}   
+
 li p{right:2%;font-size:50%;}   
 .swiper-container:hover{transition:none;transform:none;}} 
 h5{padding-top:8px;}}
