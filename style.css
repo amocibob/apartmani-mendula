@@ -47,11 +47,11 @@ img{max-width:100%;height:auto;}
 .logo p,h1,h2,h3,h5,.month,.monthsunset,iframe{margin:0;}
 h1{font-size:26px;padding-top:20px;}h2{font-size:20px;}h3{font-size:18px;padding-top:8px;}h4{font-size:16px;margin:24px 3.5vw 0 0;}
 .star img{width:10vw;}
-.calendar,.calendarsunset {height:40.5vh;overflow:hidden;position:relative;margin:30px 0 0;border:2px solid;box-sizing:border-box;width:100%;}
+.calendar,.calendarsunset {height:225px;overflow:hidden;position:relative;margin:30px 0 0;border:2px solid;box-sizing:border-box;width:100%;}
 .month,.monthsunset{background-color:#d3cdbd;height:10vh;border-bottom:2px solid;box-sizing:border-box;}
 .month ul,.monthsunset ul{position:relative;height:100%;margin:0;padding:0;list-style:none;display:flex;align-items:center;justify-content:center;}
 .month ul li,.monthsunset ul li{font-size:14px;letter-spacing:clamp(1px, 0.2vw, 3px);text-align:center;}
-.days{background-color:#eee;padding:5px 0.4vw 0 0.4vw;text-align:left;display:grid;grid-template-columns:repeat(7, 1fr);;grid-template-rows:repeat(7, 1fr);column-gap:3px;row-gap:0;width:100%;box-sizing:border-box;}.days li{margin-bottom:4px;font-weight:bold;font-size:14px;color:#000000;border:1px solid;text-align:center;box-sizing:border-box;}
+.days{background-color:#eee;padding:5px 0.4vw 0 0.4vw;text-align:left;display:grid;grid-template-columns:repeat(7, 1fr);;grid-template-rows:repeat(7, 1fr);column-gap:3px;row-gap:0;width:100%;box-sizing:border-box;height:100%;}.days li{margin-bottom:4px;font-weight:bold;font-size:14px;color:#000000;border:1px solid;text-align:center;box-sizing:border-box;}
 h5 {padding:0;margin:0;font-size:1.3vw;}
 .prev,.next {background-color:#00000019;font-weight:bold;border-top:2px solid;border-bottom:2px solid;position:absolute;top: 50%;transform:translateY(-50%);padding:5px 10px 5px 10px;}
 .prev{left:0;border-radius:0 6px 6px 0;}
@@ -102,13 +102,12 @@ iframe{margin:0 0 0 0;width:100vw;}
 .icons2 img,.icons3 img,.flags img{width:4.5vw;}
 .icons img{height:30px;}
 .days li{font-size:12px;}
-.month,.monthsunset{height:10vh;}
-.days{height:35vh;}   
-li p.calendar, .calendarsunset{height:46vh;}
-.month,.monthsunset{height:10vh;}
-.days{height:35vh;}     
 .swiper-container:hover{transition:none;transform:none;}} 
 h5{padding-top:8px;}}
+@media(max-width:710px){ 
+
+.calendar,.calendarsunset {height:210px;}}
+
 @media(max-width:450px){
 .gallery{display:none;}
 .icons2 span,.icons span{font-size:8px;}}
