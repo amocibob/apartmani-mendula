@@ -24,7 +24,7 @@ img{max-width:100%;height:auto;}
 .linkovi{font-weight:bold;color:#5f4504;;display:block;position:relative;padding:0.1em 0;font-size:14px;margin:5px 0 5px 0;}.linkovi::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:0.1em;background-color:#5f4504;;opacity:0;transition:opacity 800ms,transform 300ms;}.linkovi::after{opacity:1;transform:scale(0);transform-origin:center;}.linkovi:hover::after,.linkovi:focus::after{transform:scale(1);}
 .icons2 img.icons3 img,.slide,.locpic img,.gallery img,.homepic img,.flags img{box-shadow:0 6px 4px rgba(0, 0, 0, 0.45);}              
 .swiper-container{position:relative;margin-top:25px;overflow:hidden;}.swiper-container:hover{transition:transform 0.9s ease;transform:scale(1.09);}
-.swiper-container .swiper-slide img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:1%;border:1px solid #fff;box-sizing:border-box;}
+.swiper-container .swiper-slide img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:1%;box-sizing:border-box;}
 .icons>div,.icons1>div,.icons2>div{align-items:center;display:flex;flex-direction:column;}
 .icons1>div,.icons2>div{gap:10px;}
 .icons>div{gap:5px;}
@@ -47,21 +47,109 @@ img{max-width:100%;height:auto;}
 .logo p,h1,h2,h3,h5,.month,.monthsunset,iframe{margin:0;}
 h1{font-size:26px;padding-top:20px;}h2{font-size:20px;}h3{font-size:18px;padding-top:8px;}h4{font-size:16px;margin:24px 3.5vw 0 0;}
 .star img{width:10vw;}
-.calendar,.calendarsunset {height:225px;overflow:hidden;position:relative;margin:30px 0 0;border:2px solid;box-sizing:border-box;width:100%;}
-.month,.monthsunset{background-color:#d3cdbd;height:10vh;border-bottom:2px solid;box-sizing:border-box;}
-.month ul,.monthsunset ul{position:relative;height:100%;margin:0;padding:0;list-style:none;display:flex;align-items:center;justify-content:center;}
-.month ul li,.monthsunset ul li{font-size:14px;letter-spacing:clamp(1px, 0.2vw, 3px);text-align:center;}
-.days{background-color:#eee;padding:5px 0.4vw 0 0.4vw;text-align:left;display:grid;grid-template-columns:repeat(7, 1fr);;grid-template-rows:repeat(7, 1fr);column-gap:3px;row-gap:0;width:100%;box-sizing:border-box;height:100%;}.days li{margin-bottom:4px;font-weight:bold;font-size:14px;color:#000000;border:1px solid;text-align:center;box-sizing:border-box;}
-h5 {padding:0;margin:0;font-size:1.3vw;}
-.prev,.next {background-color:#00000019;font-weight:bold;border-top:2px solid;border-bottom:2px solid;position:absolute;top: 50%;transform:translateY(-50%);padding:5px 10px 5px 10px;}
+
+
+
+/* Both calendars */
+.calendar,
+.calendarsunset {
+width:100%;margin:20px auto 0 auto;padding:0;
+}
+
+/* Individual month */
+.calendar > div,
+.calendarsunset > div {
+    display: none;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+
+}
+
+/* Visible month */
+.calendar > div.active,
+.calendarsunset > div.active {
+    display: grid;grid-template-rows:auto 1fr;
+}
+
+/* Month header */
+.month {
+    position: relative;
+    height:auto;border:1px solid;border-radius:1.5%;margin-bottom:4px;
+}
+
+.month ul {
+    height: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;background-color:#d3cdbd;
+}
+
+.month h5 {
+    margin: 0;
+    padding: 5px 0;
+    line-height: 1.2;text-align:center;font-size:1vw;}
+.month .prev {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.month .next {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Days */
+.days {
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+    row-gap: 6px;column-gap:3px;}
+
+.days li {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    font-size: clamp(10px, 1.8vw, 14px);font-weight:bold;color:#000000;border-radius:5%;border:1px solid;
+}
+
+
+
+.days .day {
+    font-weight: bold;
+}
+
+.days .empty {
+    visibility: hidden;
+}
+
+
+.prev,.next {background-color:#00000019;border-top:2px solid;border-bottom:2px solid;position:absolute;padding:0.5vw 10px 0.5vw 10px;top:20%;}
 .prev{left:0;border-radius:0 6px 6px 0;}
-.prev a,.next a{font-size:18px;color:#000;text-decoration: none;}
+.prev a,.next a{font-size:1.5vw;color:#000;text-decoration:none;font-weight:bold;}
 .next{right:0;border-radius:6px 0 0 6px;}
 .prev:hover,.next:hover{background-color:#0000004D;}
 li.act{background-color:#FF5F1F;}li.odl{background:linear-gradient(to right,#FF5F1F 35%,#eddcb9 50%);}li.dol{background:linear-gradient(to right,#eddcb9 50%,#FF5F1F 66%);}li.empty{background-color:#eee;color:#eee;}li.day{background-color:#d3ad62;margin-bottom:5px;}li.free{background-color:#eddcb9;}
 li.free,li.act,li.dol,li.odl,li.day,li.empty{position:relative;display:inline-flex;justify-content:center;align-items:center;}
-li p{position:absolute;right:10%;top:80%;transform:translateY(-50%);font-size:60%;margin:0;padding:0;}
-.red p{color:#FF5F1F;font-size:14px;text-align:left;}
+.days li p{position:absolute;right:10%;top:70%;transform:translateY(-50%);font-size:60%;margin:0;padding:0;}
+.red p{color:#FF5F1F;font-size:1.2vw;text-align:left;}
 .numbertext{color:#ffffff;font-size:3vw;top:25%;left:5%;position:absolute;font-weight:bold;-webkit-text-stroke:0.02em rgb(0 , 0,0)}
 .gallery{display:grid;gap:21px;padding:37px 0 19px 0;}.gallery img{object-fit:cover;transition:transform 0.9s ease;}.gallery img:hover:not(.full){transform:scale(1.2);cursor:pointer;}.gallery > img.full,.locpic > img.full{position:fixed;top:0;left:0;width:100vw;height:100vh;max-width:none;max-height:none;object-fit:contain;background:rgba(0, 0, 0, 0.95);z-index:999999;cursor:zoom-out;padding:10px;box-sizing:border-box;}
 #map,iframe{aspect-ratio:2/0.8;border:1px solid;margin:15px 0 15px 0;}
@@ -77,15 +165,14 @@ li p{right:5%;}
 .left-section,.left-sectionhome,.left-sectionlogo,.right{flex:1 1 100%;margin-right:0;}
 .logo{padding-right:0}
 .title,.textleft p,.icons,.locpic{padding:0 0 0 0;}
-.textleft,.h5{font-size:12px;}
+.textleft{font-size:12px;}
 .title{font-size:20px;}
 .galleriesb{grid-template-columns:repeat(2, minmax(0, 1fr));column-gap:20px;}
 .slide{margin-bottom:10px;}.slide:hover{transform:scale(1.05);}
 .swiper-container{margin:20px 0 0 0;}
-.textlefthome img{padding-top:10px;width:6vw;}
-h1{font-size:22px;}h2{font-size:18px;margin:0;padding:0 ;}h3{padding:0;margin-bottom:5px;font-size:12px}h4{margin:15px 0 0 0;}h5{padding:5px 0 0 0;font-size: 10px;}
-.prev a,.next a{font-size:15px;}
-li p{position:absolute;right:4%;font-size:65%} 
+
+h1{font-size:22px;}h2{font-size:18px;margin:0;padding:0 ;}h3{padding:0;margin-bottom:5px;font-size:12px}h4{margin:15px 0 0 0;}
+li p{right:4%;font-size:65%} 
 .icons{grid-template-columns:repeat(4, 1fr);padding:5px 0 0 0;column-gap:8px;}
 .icons span,.icons1 span,.icons2 span,.icons3 span{font-size:10px;}
 .icons3{grid-template-columns:repeat(4, 1fr);column-gap:0;width:100%;}.icons3{padding:0 0 0 0;}.icons3>div{grid-template-columns:repeat(2, 1fr);padding-bottom:0}.icons3 a{padding-bottom:5px}
@@ -101,15 +188,38 @@ iframe{margin:0 0 0 0;width:100vw;}
 .icons,.icons2{column-gap:3px;font-size:1rem;}
 .icons2 img,.icons3 img,.flags img{width:4.5vw;}
 .icons img{height:30px;}
-.days li{font-size:12px;}
-.swiper-container:hover{transition:none;transform:none;}} 
-h5{padding-top:8px;}}
-@media(max-width:710px){ 
-
-.calendar,.calendarsunset {height:210px;}}
-
+.month h5 {font-size:2vw;}
+.red p{font-size:12px;}
+.swiper-container:hover{transition:none;transform:none;}
+.prev a,.next a{font-size:2vw;}
+}}
 @media(max-width:450px){
 .gallery{display:none;}
 .icons2 span,.icons span{font-size:8px;}}
  
+/* Prevent calendar overlap with following content */
+
+.calendar,
+.calendarsunset {
+    display: flow-root;
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* Active month occupies its natural space */
+.calendar > div.active,
+.calendarsunset > div.active {
+    display: grid;
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+/* Ensure calendar cells stay inside the calendar */
+.calendar .days,
+.calendarsunset .days {
+    min-height: 0;
+}
 
