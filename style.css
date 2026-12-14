@@ -191,7 +191,7 @@ iframe{margin:0 0 0 0;width:100vw;}
 .red p{font-size:12px;}
 .swiper-container:hover{transition:none;transform:none;}
 .prev a,.next a{font-size:2vw;}
-.days li p{right:1%;}}}
+.days li p{right:1%;font-size:70%;}}}
 @media(max-width:450px){
 .gallery{display:none;}
 .icons2 span,.icons span{font-size:8px;}}
