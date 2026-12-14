@@ -91,7 +91,7 @@ width:100%;margin:20px auto 0 auto;padding:0;
 .month h5 {
     margin: 0;
     padding: 5px 0;
-    line-height: 1.2;text-align:center;font-size:1vw;}
+    line-height: 1.2;text-align:center;font-size:1vw;color:#000;}
 .month .prev {
     position: absolute;
     left: 0;
@@ -127,7 +127,7 @@ width:100%;margin:20px auto 0 auto;padding:0;
     align-items: center;
     text-align: center;
     overflow: hidden;
-    font-size: clamp(10px, 1.8vw, 14px);font-weight:bold;color:#000000;border-radius:5%;border:1px solid;
+    font-size: clamp(10px, 1.8vw, 20px);font-weight:bold;color:#000000;border-radius:5%;border:1px solid;
 }
 
 
@@ -171,7 +171,7 @@ li p{right:5%;}
 .slide{margin-bottom:10px;}.slide:hover{transform:scale(1.05);}
 .swiper-container{margin:20px 0 0 0;}
 h1{font-size:22px;}h2{font-size:18px;margin:0;padding:0 ;}h3{padding:0;margin-bottom:5px;font-size:12px}h4{margin:15px 0 0 0;}
-li p{right:2%;font-size:65%} 
+.fays li p{right:2%;font-size:65%} 
 .icons{grid-template-columns:repeat(4, 1fr);padding:5px 0 0 0;column-gap:8px;}
 .icons span,.icons1 span,.icons2 span,.icons3 span{font-size:10px;}
 .icons3{grid-template-columns:repeat(4, 1fr);column-gap:0;width:100%;}.icons3{padding:0 0 0 0;}.icons3>div{grid-template-columns:repeat(2, 1fr);padding-bottom:0}.icons3 a{padding-bottom:5px}
@@ -191,35 +191,10 @@ iframe{margin:0 0 0 0;width:100vw;}
 .red p{font-size:12px;}
 .swiper-container:hover{transition:none;transform:none;}
 .prev a,.next a{font-size:2vw;}
-li p{right:0.5%;}
-}}
+.days li p{right:1%;}}}
 @media(max-width:450px){
 .gallery{display:none;}
 .icons2 span,.icons span{font-size:8px;}}
- 
-/* Prevent calendar overlap with following content */
-
-.calendar,
-.calendarsunset {
-    display: flow-root;
-    position: relative;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-}
-
-/* Active month occupies its natural space */
-.calendar > div.active,
-.calendarsunset > div.active {
-    display: grid;
-    position: relative;
-    width: 100%;
-    height: auto;
-}
-
-/* Ensure calendar cells stay inside the calendar */
-.calendar .days,
-.calendarsunset .days {
-    min-height: 0;
-}
+.calendar,.calendarsunset{display:flow-root;position:relative;width:100%;height:auto;overflow:visible;}
+.calendar > div.active,.calendarsunset > div.active{display:grid;position:relative;width:100%;height:auto;}.calendar .days,.calendarsunset .days{min-height:0;}
 
