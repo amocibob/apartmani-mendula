@@ -4,9 +4,6 @@
   <meta charset="utf-8"> 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="Description" content="We offer fully furnished modern apartments"> 
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">     
   <title>APT Mendula, Pula, Istra, Croatia</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://unpkg.com/swiper@14/swiper-bundle.css">  
@@ -38,7 +35,7 @@
     <div class="galleriesb">       
       <a href="#Sunrise" title="Galleria Apt Sunrise clicca per entrare"><div class="linkovi">APPARTAMENTO SUNRISE</div>
       <div class="slide" aria-label="Gallery images for Apt Sunrise" role="group">
-          <div style="background-image:url(thumbs/srise002.webp)" aria-hidden="true" fetchpriority="high></div>
+          <div style="background-image:url(thumbs/srise002.webp)" aria-hidden="true"></div>
           <div style="background-image:url(thumbs/srise00ita.webp)" aria-hidden="true"></div>
           <div style="background-image:url(thumbs/srise004.webp)" aria-hidden="true"></div>
           <div style="background-image:url(thumbs/srise014.webp)"  aria-hidden="true"></div>
@@ -2090,6 +2087,5 @@
   <script>document.addEventListener("DOMContentLoaded",()=>{const mq=window.matchMedia("(max-width:768px)"),swiperInstances=[];document.querySelectorAll(".mySwiper").forEach(container=>{const swiper=new Swiper(container,{effect:"coverflow",slidesPerView:"auto",loop:true,centeredSlides:mq.matches,grabCursor:mq.matches,allowTouchMove:mq.matches,simulateTouch:mq.matches,preloadImages:false,watchSlidesProgress:true,speed:500,keyboard:{enabled:!mq.matches},coverflowEffect:{rotate:0,stretch:0,depth:0,modifier:1}});swiperInstances.push({container,swiper});container.addEventListener("mouseenter",e=>e.stopPropagation());container.addEventListener("click",e=>{const rect=container.getBoundingClientRect();e.clientX-rect.left>rect.width/2?swiper.slideNext():swiper.slidePrev();});});window.addEventListener("resize",()=>swiperInstances.forEach(item=>item.swiper.update()));});</script>
   <script>const bgObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.style.backgroundImage=`url(${el.dataset.bg})`;bgObserver.unobserve(el);}}),{rootMargin:"300px"});document.querySelectorAll(".lazy-bg").forEach(el=>bgObserver.observe(el));</script>
   <script>document.querySelectorAll(".calendar,.calendarsunset").forEach(calendar=>{const months=calendar.children;if(months.length)months[0].classList.add("active");calendar.querySelectorAll(".month a").forEach(link=>link.addEventListener("click",function(e){const targetMonth=document.getElementById(this.getAttribute("href").substring(1));if(targetMonth&&calendar.contains(targetMonth)){e.preventDefault();Array.from(months).forEach(month=>month.classList.remove("active"));targetMonth.classList.add("active");}}));});</script>
-  </script>
 </body>
 </html>
