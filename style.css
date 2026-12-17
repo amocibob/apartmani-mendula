@@ -30,7 +30,7 @@ img{max-width:100%;height:auto;}
 .icons>div,.icons1>div,.icons2>div{align-items:center;display:flex;flex-direction:column;}
 .icons1>div,.icons2>div{gap:10px;}
 .icons>div{gap:5px;}
-.icons1{padding-top:20px;}
+.icons1{padding:15px 0 10px 0;}
 .icons,.icons1,.icons2,.galleriesb{display:grid;column-gap:6px;}
 .icons{grid-template-columns:repeat(2, 1fr);}
 .icons1,.galleriesb,.gallery{grid-template-columns:repeat(4, 1fr);}
@@ -49,96 +49,18 @@ img{max-width:100%;height:auto;}
 .logo p,h1,h2,h3,h5,.month,.monthsunset,iframe{margin:0;}
 h1{font-size:26px;padding-top:20px;}h2{font-size:20px;}h3{font-size:18px;padding-top:8px;}h4{font-size:16px;margin:24px 3.5vw 0 0;}
 .star{border-top:1px solid;padding-top:5px;}.star img{width:6vw;}
-.calendar,
-.calendarsunset {
-width:100%;margin:20px auto 0 auto;padding:0;
-}
-
-/* Individual month */
-.calendar > div,
-.calendarsunset > div {
-    display: none;
-    width: 100%;
-    aspect-ratio: 2 / 1;
-
-}
-
-/* Visible month */
-.calendar > div.active,
-.calendarsunset > div.active {
-    display: grid;grid-template-rows:auto 1fr;
-}
-
-/* Month header */
-.month {
-    position: relative;
-    height:auto;border:1px solid;border-radius:1.5%;margin-bottom:4px;
-}
-
-.month ul {
-    height: auto;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;background-color:#d3cdbd;
-}
-
-.month h5 {
-    margin: 0;
-    padding: 5px 0;
-    line-height: 1.2;text-align:center;font-size:1vw;color:#000;}
-.month .prev {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.month .next {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-/* Days */
-.days {
-    height: 100%;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    grid-template-rows: repeat(7, minmax(0, 1fr));
-    row-gap: 6px;column-gap:3px;}
-
-.days li {
-    min-width: 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    overflow: hidden;
-    font-size: clamp(10px, 1.8vw, 20px);font-weight:bold;color:#000000;border-radius:5%;border:1px solid;
-}
-
-
-
-.days .day {
-    font-weight: bold;
-}
-
-.days .empty {
-    visibility: hidden;
-}
-
-
+.calendar,.calendarsunset{width:100%;margin:20px auto 0 auto;padding:0;}
+.calendar>div,.calendarsunset>div{display:none;width:100%;aspect-ratio:2 / 1;}
+.calendar>div.active,.calendarsunset>div.active{display:grid;grid-template-rows:auto 1fr;}
+.month{position:relative;height:auto;border:1px solid;border-radius:1.5%;margin-bottom:4px;}
+.month ul{height:auto;margin:0;padding:0;list-style:none;position:relative;display:flex;align-items:center;justify-content:center;background-color:#d3cdbd;}
+.month h5{margin:0;padding:5px 0;line-height: 1.2;text-align:center;font-size:1vw;color:#000;}
+.month .prev{position:absolute;left:0;top:50%;transform:translateY(-50%);}
+.month .next{position:absolute;right:0;top:50%;transform:translateY(-50%);}
+.days {height:100%;min-height:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));grid-template-rows:repeat(7, minmax(0, 1fr));row-gap:6px;column-gap:3px;}
+.days li{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;font-size:clamp(10px, 1.8vw, 20px);font-weight:bold;color:#000000;border-radius:5%;border:1px solid;}
+.days .day{font-weight:bold;}
+.days .empty{visibility:hidden;}
 .prev,.next {background-color:#00000019;border-top:2px solid;border-bottom:2px solid;position:absolute;padding:0.5vw 10px 0.5vw 10px;top:20%;}
 .prev{left:0;border-radius:0 6px 6px 0;}
 .prev a,.next a{font-size:1.5vw;color:#000;text-decoration:none;font-weight:bold;}
@@ -191,9 +113,6 @@ iframe{margin:0 0 0 0;width:100vw;}
 .days li p{right:1%;font-size:70%;}}}
 @media(max-width:450px){
 .gallery{display:none;}
-
-
-
 .icons2 span,.icons span{font-size:8px;}}
 .calendar,.calendarsunset{display:flow-root;position:relative;width:100%;height:auto;overflow:visible;}
 .calendar > div.active,.calendarsunset > div.active{display:grid;position:relative;width:100%;height:auto;}.calendar .days,.calendarsunset .days{min-height:0;}
