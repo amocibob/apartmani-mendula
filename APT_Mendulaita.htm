@@ -6,7 +6,7 @@
   <meta name="Description" content="We offer fully furnished modern apartments"> 
   <title>APT Mendula, Pula, Istra, Croatia</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://unpkg.com/swiper@14/swiper-bundle.css">  
+  <link rel="stylesheet" href="https://unpkg.com/swiper@14/swiper-bundle.min.css">  
 </head>
 <body>
   <a id="top"></a>
@@ -2083,7 +2083,7 @@
     <div><a href="#top"><img src="gifovi/backtotop.webp"  alt="Back to top" title="Torna su" loading="lazy" decoding="async"></a><span>Torna su</span></div>    
   </div>
    <script>document.querySelectorAll(".gallery > img,.locpic > img").forEach(img=>{img.style.cursor="zoom-in";img.style.touchAction="manipulation";img.addEventListener("click",e=>{e.preventDefault();img.classList.toggle("full");img.style.cursor=img.classList.contains("full")?"zoom-out":"zoom-in";});});</script> 
-  <script src="https://unpkg.com/swiper@14/swiper-bundle.js" defer></script>
+  <script src="https://unpkg.com/swiper@14/swiper-bundle.min.js" defer></script>
   <script>document.addEventListener("DOMContentLoaded",()=>{const mq=window.matchMedia("(max-width:768px)"),swiperInstances=[];document.querySelectorAll(".mySwiper").forEach(container=>{const swiper=new Swiper(container,{effect:"coverflow",slidesPerView:"auto",loop:true,centeredSlides:mq.matches,grabCursor:mq.matches,allowTouchMove:mq.matches,simulateTouch:mq.matches,preloadImages:false,watchSlidesProgress:true,speed:500,keyboard:{enabled:!mq.matches},coverflowEffect:{rotate:0,stretch:0,depth:0,modifier:1}});swiperInstances.push({container,swiper});container.addEventListener("mouseenter",e=>e.stopPropagation());container.addEventListener("click",e=>{const rect=container.getBoundingClientRect();e.clientX-rect.left>rect.width/2?swiper.slideNext():swiper.slidePrev();});});window.addEventListener("resize",()=>swiperInstances.forEach(item=>item.swiper.update()));});</script>
   <script>const bgObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.style.backgroundImage=`url(${el.dataset.bg})`;bgObserver.unobserve(el);}}),{rootMargin:"300px"});document.querySelectorAll(".lazy-bg").forEach(el=>bgObserver.observe(el));</script>
   <script>document.querySelectorAll(".calendar,.calendarsunset").forEach(calendar=>{const months=calendar.children;if(months.length)months[0].classList.add("active");calendar.querySelectorAll(".month a").forEach(link=>link.addEventListener("click",function(e){const targetMonth=document.getElementById(this.getAttribute("href").substring(1));if(targetMonth&&calendar.contains(targetMonth)){e.preventDefault();Array.from(months).forEach(month=>month.classList.remove("active"));targetMonth.classList.add("active");}}));});</script>

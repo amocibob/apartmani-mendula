@@ -6,7 +6,7 @@
   <meta name="Description" content="We offer fully furnished modern apartments">
   <title>APT Mendula, Pula, Istra, Croatia</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://unpkg.com/swiper@14/swiper-bundle.css"> 
+  <link rel="stylesheet" href="https://unpkg.com/swiper@14/swiper-bundle.min.css">  
 </head>
 <body>
   <a id="top"></a>
@@ -129,7 +129,7 @@
     <div class="right">
       <div class="swiper-container mySwiper">                   
         <div class="swiper-wrapper">
-          <div class="swiper-slide"><div class="numbertext">1 / 15</div><img src="fotke/srise008.webp" title="Apt-Sunrise08" alt="apt-sunrise008" loading="eager" decoding="async"></div>
+          <div class="swiper-slide"><div class="numbertext">1 / 15</div><img src="fotke/srise008.webp" title="Apt-Sunrise08" alt="apt-sunrise008" loading="eager" decoding="async" fetchpriority="high"></div>
           <div class="swiper-slide"><div class="numbertext">2 / 15</div><img src="fotke/srise010.webp" title="Apt-Sunrise10" alt="apt-sunrise010" decoding="async" loading="lazy"></div>
           <div class="swiper-slide"><div class="numbertext">3 / 15</div><img src="fotke/srise003.webp" title="Apt-Sunrise03" alt="apt-sunrise003" decoding="async" loading="lazy"></div>
           <div class="swiper-slide"><div class="numbertext">4 / 15</div><img src="fotke/srise004.webp" title="Apt-Sunrise04" alt="apt-sunrise004" decoding="async" loading="lazy"></div>
@@ -2100,7 +2100,7 @@
     <div><a href="#top"><img src="gifovi/backtotop.webp" alt="Back to top" title="Nach oben" loading="lazy" decoding="async"></a><span>Nach oben</span></div>
   </div> 
   <script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".gallery > img, .locpic > img").forEach(function (img){img.style.cursor="zoom-in";img.style.touchAction="manipulation";img.addEventListener("click",function(event){event.preventDefault();img.classList.toggle("full");img.style.cursor=img.classList.contains("full")? "zoom-out":"zoom-in";});});});</script>      
-  <script src="https://unpkg.com/swiper@14/swiper-bundle.js" defer></script>
+  <script src="https://unpkg.com/swiper@14/swiper-bundle.min.js" defer></script>
   <script>document.addEventListener("DOMContentLoaded",()=>{const mq=window.matchMedia("(max-width:768px)");const swiperInstances=[];document.querySelectorAll(".mySwiper").forEach(container=>{const swiper=new Swiper(container,{effect:"coverflow",slidesPerView:"auto",loop:true,centeredSlides:mq.matches,grabCursor:mq.matches,allowTouchMove:mq.matches,simulateTouch:mq.matches,preloadImages:false,watchSlidesProgress:true,speed:500,keyboard:{enabled:!mq.matches},coverflowEffect:{rotate:0,stretch:0,depth:0,modifier:1}});swiperInstances.push({container,swiper});container.addEventListener("mouseenter",event=>{event.stopPropagation();});container.addEventListener("click",event =>{const rect=container.getBoundingClientRect();const mouseX=event.clientX - rect.left;if(mouseX >rect.width/2){swiper.slideNext();}else{swiper.slidePrev();}});});window.addEventListener("resize",()=>{swiperInstances.forEach(item=>{item.swiper.update();});});});</script>
   <script>const bgObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.style.backgroundImage=`url(${el.dataset.bg})`;bgObserver.unobserve(el);}});},{rootMargin:"300px"});document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".lazy-bg").forEach(el=>{bgObserver.observe(el);});});</script>
   <script>document.querySelectorAll('.calendar, .calendarsunset').forEach(calendar =>{const months = calendar.children;if(months.length){months[0].classList.add('active');}calendar.querySelectorAll('.month a').forEach(link=>{link.addEventListener('click',function(e){const targetId=this.getAttribute('href').substring(1);const targetMonth=document.getElementById(targetId);if(targetMonth && calendar.contains(targetMonth)){e.preventDefault();Array.from(months).forEach(month=>{month.classList.remove('active');});targetMonth.classList.add('active');}});});});</script>
