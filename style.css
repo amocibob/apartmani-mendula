@@ -45,7 +45,6 @@ h1{font-size:26px;padding-top:20px;}h2{font-size:20px;}h3{font-size:18px;padding
 .month .prev{left:0;border-radius:0 6px 6px 0;}.month .next{right:0;border-radius:6px 0 0 6px;}.month .prev:hover,.month.next:hover{background-color:#0000004D;}.month .prev,.month .next{background-color:#00000019;border-top:2px solid;border-bottom:2px solid;position:absolute;padding:1vw 10px 1vw 10px;list-style:none;}
 .days {height:100%;min-height:0;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));grid-template-rows:repeat(7, minmax(0, 1fr));row-gap:6px;column-gap:3px;}.days li{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;font-size:clamp(10px, 1.8vw, 20px);font-weight:bold;color:#000000;border-radius:5%;border:1px solid;}.days .day{font-weight:bold;}.days .empty{visibility:hidden;}.days li p{position:absolute;right:10%;top:70%;transform:translateY(-50%);font-size:60%;margin:0;padding:0;}
 .prev a,.next a{font-size:1.5vw;font-weight:bold;}
-
 li.act{background-color:#FF5F1F;}li.odl{background:linear-gradient(to right,#FF5F1F 35%,#eddcb9 50%);}li.dol{background:linear-gradient(to right,#eddcb9 50%,#FF5F1F 66%);}li.empty{background-color:#eee;color:#eee;}li.day{background-color:#d3ad62;margin-bottom:5px;}li.free{background-color:#eddcb9;}
 li.free,li.act,li.dol,li.odl,li.day,li.empty{position:relative;display:inline-flex;justify-content:center;align-items:center;}
 .red p{font-size:0.9rem;text-align:left;width: 100%;}.redstar,.icons1 .redstar, .icons .redstar{color:red;font-size:0.9rem;}
@@ -80,7 +79,7 @@ h1{font-size:22px;}h2{font-size:18px;margin:0;padding:0 ;}h3{padding:0;margin-bo
 .gall{display:none;}
 .star img{width:12vw;}
 .numbertext{font-size:4.5vw;}
-#map,iframe{aspect-ratio:2 / 1.3;}
+#map,iframe{width:100vw;height:auto;}
 @media(max-width:768px){   
 .logo{padding-bottom:10px;}   
 .icons2{grid-template-columns:repeat(3, 1fr);}.icons2 span{padding-bottom:5px;}
@@ -93,4 +92,4 @@ h1{font-size:22px;}h2{font-size:18px;margin:0;padding:0 ;}h3{padding:0;margin-bo
 @media(max-width:450px){
 .gallery,.swiper-slide .prev,.swiper-slide .next{display:none;}.swiper-slide .prev,.swiper-slide .next{cursor:grabbing;}
 .icons2 span,.icons span{font-size:8px;}
-.calendar,.calendarsunset{display:flow-root;position:relative;width:100%;height:auto;overflow:visible;}.calendar>div.active,.calendarsunset > div.active{display:grid;position:relative;width:100%;height:auto;}.calendar .days,.calendarsunset .days{min-height:0;}}
+.calendar,.calendarsunset{display:flow-root;position:relative;width:100%;height:auto;overflow:visible;}.calendar>div.active,.calendarsunset>div.active{display:grid;position:relative;width:100%;height:auto;}.calendar .days,.calendarsunset .days{min-height:0;}}
