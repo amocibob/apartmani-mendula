@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hr">  
+<head> 
+  <meta charset="utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="Description" content="We offer fully furnished modern apartments">   
+  <title>APT Mendula, Pula, Istra, Croatia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="page-content">  
+  <div class="wrapper">    
+    <div class="left-section"><a id="Location"></a>
+      <div class="title"><p>Lokacija</p></div>
+      <div class="textleft">                        
+        <p>Apartmani Mendula nalaze se na samom ulazu u Pulu, 150 m od glavne ceste koja vodi u i iz centra grada.</p>
+        <p>Trgovina mješovitom robom, ljekarna, benzinska postaja, bankomat, restorani, kafić i autobusno stajalište udaljeni su 250-300 metara, dio grada sa supermarketima (Konzum, Plodine, Kaufland, Lidl, Pevex) udaljen je 3 km, kao i povijesna jezgra Pule (Arena, Kaštel, Forum, Slavoluk Sergijevaca...) a najljepše obiteljske, samotne ili plaže za pse  udaljene su 3-4 km</p>
+        <p>Okružena zelenilom i mirnim ulicama, lokacija naših apartmana omogućuje jednostavan pristup svemu što Pula nudi, od povijesnih znamenitosti, kulturnih atrakcija do raznih plaža za svačiji ukus.</p>
+      </div>              
+    </div>
+    <div class="right">                             
+      <div class="locpic"><img src="fotke/Lokacija.webp" alt="Lokacija" title="Lokacija kliknite za povećati" loading="lazy" decoding="async"></div>          
+    </div>
+  </div>
+  <div class="wrapperfooter">
+    <div class="left-section">
+      <div class="icons3">        
+        <div><span>Pogledajte na:</span><a href="APT_Mendulahrvloc.html"><img src="gifovi/location01.webp" alt="Leafletmap" title="Leafletmap" loading="lazy" decoding="async"></a><span>Leafletmap</span></div>                 
+        <div><span>Pogledajte na:</span><a href="APT_MendulaGoogle.htm"><img src="gifovi/location01.webp" alt="GoogleMap" title="Googlemap" loading="lazy" decoding="async"></a><span>Google Maps</span></div> 
+        <div><span>Posjetite:</span><a href="https://apartmani-mendula.com" target="_blank" rel="noopener noreferrer"><img src="gifovi/mendula.webp" alt="mendula" title="apartmani-mendula.com" loading="lazy" decoding="async"></a><span>apartmani-mendula.com</span></div>                 
+        <div><span>Posjetite:</span><a href="http://www.facebook.com/ApartmanMendula/" target="_blank" rel="noopener noreferrer"><img src="gifovi/facebook.webp" alt="Facebook" title="ApartmanMendula" loading="lazy" decoding="async"></a><span>ApartmanMendula</span></div> 
+      </div>            
+    </div>     
+    <div class="right"> 
+      <div class="title"><p>Dragi gosti</p></div>    
+      <div class="textleft">
+        <p><b>Apartmani Mendula</b> smješteni su u mirnom dijelu Pule i nude savršenu kombinaciju udobnosti i autentičnog ugođaja.</p>
+        <p>U prostranom dvorištu nalaze se parkirna mjesta pod videonadzorom.Na raspolaganju su Vam dva moderno uređena, potpuno opremljena apartmana površine 55 m², za 2 do 5 osoba.</p>
+        <p>Okruženi smokvama, maslinama i mediteranskim zelenilom, Apartmani Mendula nude spokojno okruženje za potpuni bezbrižan i opuštajući odmor.</p> 
+        <p>Uz prethodnu najavu, rado primamo i vašeg psa, pod uvjetom da svojim ponašanjem ne ometa ostale goste.</p>
+         <p>Gostima su osigurani posteljina i set ručnika po osobi, uz mogućnost zamjene prema potrebi, kao i osnovni higijenski pribor.</p>
+        <p>Besplatni brzi Wi-Fi je dostupan a TV u dnevnom boravku nudi uz hrvatske zemaljske programe širok izbor međunarodnih satelitskih kanala. U dvorištu su često dostupni i bicikli koje možete koristiti besplatno.</p> 
+        <p>Gosti mogu ući u apartman od 14 sati ili po dogovoru, dok je odlazak predviđen za 10 sati ili po dogovoru.</p>        
+        <p>Domaćin će vas osobno dočekati, pomoći pri smještaju i pružiti sve potrebne informacije o boravku, obližnjim sadržajima i lokalnim doživljajima – osiguravajući toplu, obiteljsku atmosferu tijekom vašeg posjeta.</p>               
+      </div>            
+    </div>
+  </div>
+  </main>  
+  <script>document.addEventListener("click", function(event){document.querySelectorAll(".flag-menu[open]").forEach(menu =>{if (!menu.contains(event.target)) {menu.removeAttribute("open");}});});</script>
+  <script>const bgObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const el=entry.target;el.style.backgroundImage=`url(${el.dataset.bg})`;;bgObserver.unobserve(el);}}),{rootMargin:"300px"});document.querySelectorAll(".lazy-bg").forEach(el=>bgObserver.observe(el));</script>
+  <script>document.querySelectorAll(".calendar,.calendarsunset").forEach(calendar=>{const months=calendar.children;if(months.length)months[0].classList.add("active");calendar.querySelectorAll(".month a").forEach(link=>link.addEventListener("click",function(e){const targetMonth=document.getElementById(this.getAttribute("href").substring(1));if(targetMonth&&calendar.contains(targetMonth)){e.preventDefault();Array.from(months).forEach(month=>month.classList.remove("active"));targetMonth.classList.add("active");}}));});</script>
+  <script>document.addEventListener("DOMContentLoaded",()=>{const mq=window.matchMedia("(max-width:768px)"),swiperInstances=[];document.querySelectorAll(".mySwiper").forEach(container=>{const swiper=new Swiper(container,{effect:"coverflow",slidesPerView:"auto",loop:true,centeredSlides:mq.matches,grabCursor:mq.matches,allowTouchMove:mq.matches,simulateTouch:mq.matches,preloadImages:false,watchSlidesProgress:true,speed:500,keyboard:{enabled:!mq.matches},coverflowEffect:{rotate:0,stretch:0,depth:0,modifier:1}});swiperInstances.push({container,swiper});container.addEventListener("mouseenter",e=>e.stopPropagation());container.addEventListener("click",e=>{const rect=container.getBoundingClientRect();e.clientX-rect.left>rect.width/2?swiper.slideNext():swiper.slidePrev();});});window.addEventListener("resize",()=>swiperInstances.forEach(item=>item.swiper.update()));});</script>  
+  <script>document.querySelectorAll(".gallery > img,.locpic > img").forEach(img=>{img.style.cursor="zoom-in";img.style.touchAction="manipulation";img.addEventListener("click",e=>{e.preventDefault();img.classList.toggle("full");img.style.cursor=img.classList.contains("full")?"zoom-out":"zoom-in";});});</script>  
+</body>
+</html>
